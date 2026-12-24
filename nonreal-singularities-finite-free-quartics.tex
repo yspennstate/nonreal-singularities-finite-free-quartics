@@ -1,0 +1,820 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={Nonreal Singularities of Finite Free Quartic Curves},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\definecolor{glight}{gray}{0.92}
+\definecolor{gmid}{gray}{0.55}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\boxplusfour}{\boxplus_{4}}
+
+\title{Nonreal Singularities of Finite Free Quartic Curves}
+\author{Yitzchak Shmalo\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}\thanks{Einstein Institute of
+Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of
+Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\pagestyle{plain}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study singularities over nonreal parameters of degree-four finite free curves with simple real initial inputs and
+real velocities, the degree-four case of the nonreal-singularity part of Question~8.3 of Hashemi and Hyun. After
+centering, the curve is $H=x^4+px^2+qx+r=0$ with $p,q,r$ real binary forms of degrees $2,3,4$. If $H$ has a factor
+$x-\ell$ with $\ell$ a real linear form, nonreal singularities occur exactly when the binary cubic $H_x$ on $x=\ell$
+has negative discriminant for some such factor. If $H$ has no such factor, they occur exactly when, for some real
+linear form $\ell$, the form $H$ on $x=\ell$ is a positive multiple of the square of a definite quadratic form that
+divides $H_x$ there. A greatest common divisor of $3\times 3$ minors, computed from the inputs, gives an independent
+Sturm test. We also treat symmetric dilations and give examples showing that the hypotheses cannot be dropped.
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 14H50; Secondary 12D10, 46L54, 13P15.\\
+\textbf{Keywords.} Finite free convolution, hyperbolic polynomial, finite free curve, nonreal singularity,
+elimination, Sturm sequence.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and main results}\label{sec:intro}
+
+Finite free additive convolution \phantomsection\label{def:degd}$\boxplus_d$ maps a pair of monic real-rooted
+polynomials of degree $d$ to the expected characteristic polynomial of the sum of two randomly conjugated matrices
+with those spectra. The operation goes back to Walsh~\cite{Wal22}; Marcus, Spielman, and Srivastava~\cite{MSS22}
+studied it as part of a finite analogue of free probability and gave this random-matrix description (see also
+Szeg\H{o}~\cite{Sze22} for classical root-composition antecedents and Arizmendi and Perales~\cite{AP18} for finite
+free cumulants). In degree four, given initial root vectors
+\phantomsection\label{def:abuv}$a,b\in\RR^4$ with pairwise distinct coordinates in each of $a$ and $b$, together with
+real velocity vectors $u,v\in\RR^4$, the associated \emph{finite free quartic curve} is the zero locus of the
+symmetric-group average
+\begin{equation}\label{eq:F_def}
+  F(X,t)\ :=\ \frac{1}{24}\sum_{\sigma\in S_4}
+  \prod_{i=1}^{4}\bigl(X - a_i - b_{\sigma(i)} - t(u_i + v_{\sigma(i)})\bigr),
+\end{equation}
+where \phantomsection\label{def:S4}$\sigma$ runs over $S_4$, the symmetric group on $\{1,2,3,4\}$, and $F(\,\cdot\,,t)$ equals the
+degree-four finite free additive convolution \phantomsection\label{def:boxplus}$(p_a(t)\boxplusfour p_b(t))(X)$ of the
+moving monic inputs \phantomsection\label{def:papb}$p_a(t)=\prod_{i=1}^4(X-a_i-tu_i)$ and
+$p_b(t)=\prod_{i=1}^4(X-b_i-tv_i)$. A \emph{singularity over a nonreal
+parameter} (or \emph{nonreal singularity}) is a solution \phantomsection\label{def:P}$P=(X_0,t_0)\in\CC^2$ of the
+system
+\begin{equation}\label{eq:sing}
+  F(X_0,t_0)\ =\ F_X(X_0,t_0)\ =\ F_t(X_0,t_0)\ =\ 0\qquad\text{with}\quad t_0\in\CC\setminus\RR.
+\end{equation}
+Hashemi and Hyun~\cite[Question~8.3]{HH26} asked, for their curve \phantomsection\label{def:Cw}$C_w$:
+\emph{``Can the complex irreducible factors and non-real singularities of $C_w$ be characterized directly in terms of
+the input velocities $w=u\oplus v$?''}
+Their Section~7 analyzes real singularities and counts projective zeros of the branch discriminant~\cite[\S7]{HH26},
+including the lower bound of six nonreal discriminant zeros for quartic velocities outside the split
+locus~\cite[Corollary~7.7]{HH26}. They note that a discriminant zero can come from a singular point or from
+ramification, separate the two in the equality case of Corollary~7.7, and give in Example~7.3 a reducible cubic curve
+with two nonreal singular points~\cite{HH26}; a criterion for nonreal singularities is left to Question~8.3.
+
+We give necessary and sufficient tests, computable from $a,b,u,v$, for nonreal singularities in degree four, which
+addresses the nonreal-singularity part of~\cite[Question~8.3]{HH26} in that degree. The description of the complex
+irreducible factors, and nonreal singularities in degrees $d\ge 5$, are not treated. The starting observation is that
+because $F$ has real coefficients, every nonreal singularity $P=(X_0,t_0)$ occurs in a complex conjugate pair
+\phantomsection\label{def:conj}$\{P,\overline{P}\}$ with distinct parameter coordinates $t_0\neq\overline{t_0}$, so $P$ and $\overline{P}$ are joined
+by a unique real affine graph line. Restricting a hyperbolic quartic to this real line yields an algebraic dichotomy
+(\cref{thm:types}), complemented by a direct input-only elimination test (\cref{thm:gcd}).
+
+\subsection{Centering and projective setup}\label{sec:setup}
+
+For any vector \phantomsection\label{def:wbar}$w\in\RR^4$, let $\bar w:=\frac{1}{4}\sum_{i=1}^4 w_i$ denote its
+coordinate mean and put $w^\circ:=w-\bar w(1,1,1,1)$. Introduce homogeneous parameter coordinates
+\phantomsection\label{def:YT}$(Y,T)\in\CC^2\setminus\{(0,0)\}$ (with affine chart $Y=1$, $t=T/Y$) and set the
+homogeneous centered input vectors
+\begin{equation}\label{eq:AB}
+  A\ :=\ Ya^\circ + Tu^\circ,\qquad B\ :=\ Yb^\circ + Tv^\circ.
+\end{equation}
+Denoting by \phantomsection\label{def:ej}$e_j$ the $j$-th elementary symmetric polynomial in four variables (with
+$e_0=1$), define the three real binary homogeneous forms of degrees $2$, $3$, and $4$ in $(Y,T)$:
+\begin{equation}\label{eq:coeff}
+  p\ :=\ e_2(A)+e_2(B),\qquad
+  q\ :=\ -e_3(A)-e_3(B),\qquad
+  r\ :=\ e_4(A)+e_4(B)+\tfrac{1}{6}e_2(A)e_2(B).
+\end{equation}
+Associate to \eqref{eq:coeff} the homogeneous centered quartic and its affine restriction
+\begin{equation}\label{eq:HG}
+  H(x,Y,T)\ :=\ x^4 + p(Y,T)x^2 + q(Y,T)x + r(Y,T),\qquad
+  G(x,t)\ :=\ H(x,1,t).
+\end{equation}
+As proved in \cref{sec:proofs}, $F(X,t)=G\bigl(X-\bar a-\bar b-t(\bar u+\bar v),t\bigr)$, and this invertible real
+shear preserves the simultaneous vanishing conditions \eqref{eq:sing} as well as the reality of $t_0$. Throughout the
+paper, in affine formulas $p,q,r$ denote their restrictions $p(1,t),q(1,t),r(1,t)\in\RR[t]$, and a prime
+\phantomsection\label{def:prime}$(\,\cdot\,)'$ denotes differentiation with respect to $t$. Note also that on the
+\phantomsection\label{def:P2}projective plane $\PP^2$ with coordinates $[x:Y:T]$, the projection center $[1:0:0]$ lies off $\{H=0\}$ by monicity in
+$x$, the only parameter direction outside $Y=1$ is the real point $[Y:T]=[0:1]$ (whose fiber roots are real by
+hyperbolicity), and Euler's homogeneous identity makes affine singularity of $G$ equivalent to projective singularity
+of $H$ on $Y=1$. For $H$ a nonreal singularity means a singular point over a nonreal point $[Y{:}T]$ of
+the parameter line. \phantomsection\label{def:P1}Fibers over real points $[Y{:}T]\in\PP^1(\RR)$ are real-rooted, so every nonreal singular point of the projective curve
+lies over a nonreal $[Y{:}T]$.
+
+\subsection{Main theorems}\label{sec:results}
+
+Our first main result classifies all nonreal singularities of $H$ in terms of real graph lines $x=\ell(Y,T)$ and
+exact coefficient identities.
+
+\begin{theorem}[Real line-factor and definite quadratic-square dichotomy]\label{thm:types}
+Let $a,b,u,v\in\RR^4$ with pairwise distinct coordinates in each of $a$ and $b$ (more generally, it suffices that at
+least one of $a,b$ has pairwise distinct coordinates). For each root \phantomsection\label{def:dm}$d$ of $G(x,0)$, set
+$m:=-G_t(d,0)/G_x(d,0)$ and form the real linear form $\ell(Y,T):=dY+mT$. Retain $\ell$ if $H(\ell,Y,T)\equiv 0$.
+Then the four initial roots $d$ are real and simple, and the following two mutually exclusive cases partition all
+motions:
+\begin{enumerate}
+\item \textup{(Retained real graph-line factor.)} If at least one linear form $\ell$ is retained, then $F$ has a
+nonreal singularity if and only if some retained line satisfies
+\begin{equation}\label{eq:disc_line}
+  \Disc\bigl(4\ell^3 + 2p\ell + q\bigr)\ <\ 0,
+\end{equation}
+where \phantomsection\label{def:Disc}$\Disc$ denotes the discriminant of a binary cubic form in $(Y,T)$. Equivalently,
+the binary cubic $H_x(\ell,Y,T)=4\ell^3+2p\ell+q$ factors over $\RR[Y,T]$ as the product of a real linear form and a
+definite real binary quadratic form.
+\item \textup{(No real graph-line factor.)} If no linear form is retained, then $F$ has a nonreal singularity if and
+only if there exist a real linear form $\ell(Y,T)$, a monic real binary quadratic
+\phantomsection\label{def:Qab}$Q(Y,T)=T^2+\alpha YT+\beta Y^2$ with $\alpha^2<4\beta$, a real linear form
+\phantomsection\label{def:Lc}$L(Y,T)$ (possibly zero), and a real constant $c>0$ satisfying both polynomial identities
+\begin{equation}\label{eq:square}
+  \ell^4 + p\ell^2 + q\ell + r\ =\ cQ^2,\qquad
+  4\ell^3 + 2p\ell + q\ =\ QL.
+\end{equation}
+For every real linear form $\ell$ satisfying both identities in \eqref{eq:square}, the value $\ell(Y,T)$ lies strictly
+between the second and third ordered real roots of $H(x,Y,T)$ in every nonzero real parameter direction $(Y,T)$.
+\end{enumerate}
+In either case, each eligible line $\ell$ produces a conjugate pair of nonreal singularities with $x=\ell(1,t)$ and
+$Q(1,t)=0$ (taking $Q$ to be the definite quadratic factor of $4\ell^3+2p\ell+q$ in case~\textup{1}), and every
+nonreal singularity of $F$ arises in this way.
+\end{theorem}
+
+Our second main result converts the existence and localization of nonreal singularities into an explicit, input-only
+univariate elimination procedure that works uniformly across both cases of \cref{thm:types}.
+
+\begin{theorem}[Input-only $3\times 6$ remainder-matrix elimination]\label{thm:gcd}
+Under the hypotheses of \cref{thm:types}, define in $\RR[t][x]$ the derivative cubic, quartic remainder, and
+parameter-derivative quadratic
+\begin{equation}\label{eq:CRJ}
+  C\ :=\ x^3 + \tfrac{p}{2}x + \tfrac{q}{4},\qquad
+  R\ :=\ \tfrac{p}{2}x^2 + \tfrac{3q}{4}x + r,\qquad
+  J\ :=\ p'x^2 + q'x + r'.
+\end{equation}
+Let \phantomsection\label{def:MD}$M(t)\in\RR[t]^{3\times 6}$ be the $3\times 6$ matrix whose six columns are the
+coordinate vectors in the basis $(1,x,x^2)$ of the remainders modulo $C$ of
+$R, xR, x^2R, J, xJ, x^2J$, and let $D(t)\in\RR[t]$ be the monic greatest common divisor of all nonzero $3\times 3$
+minors of $M(t)$. Then:
+\begin{enumerate}
+\item \phantomsection\label{def:Discx}$D(0)\neq 0$, the leading $3\times 3$ minor equals $\Res_x(C,R)=4^{-4}\Disc_x(G)$ (resultant and discriminant in $x$), and $\deg D\le 12$.
+\item $F$ admits a nonreal singularity if and only if $D$ has a nonreal root, equivalently if and only if the exact
+Sturm real-root count of the squarefree part of $D$ is strictly smaller than its degree.
+\item Over any complex root $t_0\in\CC$ of $D$, the singular $x$-coordinates in the centered fiber $G(x,t_0)=0$ are
+precisely the complex roots of $\gcd\bigl(C(x,t_0), R(x,t_0), J(x,t_0)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+Next we record two consequences for natural motion families.
+
+\begin{proposition}[Forbidden motions and real projective collisions]\label{prop:restrictions}
+Under the hypotheses of \cref{thm:types}:
+\begin{enumerate}
+\item \textup{(Common dilation.)} If $(u^\circ,v^\circ)=\lambda(a^\circ,b^\circ)$ for some
+\phantomsection\label{def:lambda}$\lambda\in\RR$, then $F$ has no nonreal singularities.
+\item \textup{(Single-coordinate motion.)} If, after removing independent translations of the two inputs, only one of
+the eight input coordinates varies with $t$, then $F$ has no nonreal singularities.
+\item \textup{(Projective collision in the line case.)} Every motion possessing a retained real graph-line factor has
+at least one real projective parameter direction $[Y:T]\in\PP^1(\RR)$ at which the output fiber has a repeated real
+root (where the retained line intersects the residual cubic).
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Independent dilations of symmetric shapes]\label{prop:symmetric}
+Suppose the centered initial configurations $a^\circ,b^\circ$ each consist of two distinct opposite pairs
+\phantomsection\label{def:albe}$\{\pm\alpha_1,\pm\alpha_2\}$ and $\{\pm\beta_1,\pm\beta_2\}$ with $\alpha_1>\alpha_2>0$ and
+$\beta_1>\beta_2>0$, dilated independently by linearly independent real
+linear forms \phantomsection\label{def:sw}$s(Y,T)$ and $w(Y,T)$ normalized by $s(1,0)=w(1,0)=1$. Define the scaled
+squared-magnitude forms and shape ratios
+\begin{equation}\label{eq:UVfg}
+  U\ :=\ -e_2(a^\circ)s^2,\qquad
+  V\ :=\ -e_2(b^\circ)w^2,\qquad
+  f\ :=\ \frac{e_4(a^\circ)}{e_2(a^\circ)^2},\qquad
+  g\ :=\ \frac{e_4(b^\circ)}{e_2(b^\circ)^2}.
+\end{equation}
+Then $f,g\in(0,1/4)$, the quartic $H$ admits no real graph-line factor, and $H$ has a nonreal singularity if and only
+if
+\begin{equation}\label{eq:dilations}
+  fg\ =\ \frac{1}{144}\qquad\text{or}\qquad (1-4f)(1-4g)\ =\ \frac{4}{9}.
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item At $(f,g)=(1/16,1/9)$, only the first condition in \eqref{eq:dilations} holds, $H$ is absolutely irreducible
+over $\CC[x,Y,T]$, and $H$ has a conjugate pair of nonreal singularities on $x=0$.
+\item At $(f,g)=(4/25,4/25)$, neither condition in \eqref{eq:dilations} holds and $H$ is smooth over every nonreal
+parameter ($D(t)=1$), yet the $x$-discriminant $\Disc_x(G)=16rE^2$ (where \phantomsection\label{def:E}$E:=p^2-4r$) has
+four distinct nonreal zeros of multiplicity two, each lying beneath two simultaneous smooth ramification points.
+\end{enumerate}
+\end{proposition}
+
+\Cref{fig:quartic_geom} shows the middle gap of \cref{thm:types}(2) and the two curves \eqref{eq:dilations} of
+\cref{prop:symmetric}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Panel (a): Real fiber roots & middle-gap joining line for (f,g)=(1/16,1/9), U=1, V=(1+t)^2
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south west,font=\small\bfseries] at (-0.25,3.62) {(a) Real fiber roots and middle-gap line};
+    % Axes: u = t+1 in [-1.5, 1.5] => px = 2.65 + 1.55*u; x_root in [-1.9, 1.9] => py = 1.85 + 0.80*x_root
+    \draw[->,>=Stealth,line width=0.55pt] (0.05,1.85) -- (5.45,1.85) node[right] {$t$};
+    \draw[->,>=Stealth,line width=0.55pt] (2.65,0.15) -- (2.65,3.50) node[above] {$x$};
+    % Bottom axis ticks placed cleanly along y=0.15 frame line to avoid curves
+    \draw[line width=0.4pt,gmid] (0.25,0.15) -- (5.10,0.15);
+    \foreach \ux/\lbl in {1.10/$-2$, 2.65/$-1$, 4.20/$0$} {
+      \draw (\ux,0.15) -- (\ux,0.06) node[below,font=\scriptsize] {\lbl};
+    }
+    % Shaded middle gap region between x_2(t) and x_3(t)
+    \fill[glight]
+      plot[smooth] coordinates {(0.325,2.319) (0.790,2.244) (1.255,2.174) (1.720,2.115) (2.185,2.073) (2.650,2.057)
+                                (3.115,2.073) (3.580,2.115) (4.045,2.174) (4.510,2.244) (4.975,2.319)}
+      -- plot[smooth] coordinates {(4.975,1.381) (4.510,1.456) (4.045,1.526) (3.580,1.585) (3.115,1.627) (2.650,1.643)
+                                   (2.185,1.627) (1.720,1.585) (1.255,1.526) (0.790,1.456) (0.325,1.381)}
+      -- cycle;
+    % Joining line x = l(1,t) = 0 (thick solid)
+    \draw[line width=1.15pt] (0.20,1.85) -- (5.10,1.85);
+    % Outer roots x_4 (top) and x_1 (bottom)
+    \draw[line width=0.85pt] plot[smooth] coordinates
+      {(0.325,3.214) (0.790,3.036) (1.255,2.876) (1.720,2.745) (2.185,2.655) (2.650,2.623)
+       (3.115,2.655) (3.580,2.745) (4.045,2.876) (4.510,3.036) (4.975,3.214)};
+    \draw[line width=0.85pt] plot[smooth] coordinates
+      {(0.325,0.486) (0.790,0.664) (1.255,0.824) (1.720,0.955) (2.185,1.045) (2.650,1.077)
+       (3.115,1.045) (3.580,0.955) (4.045,0.824) (4.510,0.664) (4.975,0.486)};
+    % Inner roots x_3 (upper inner) and x_2 (lower inner)
+    \draw[line width=0.85pt,dashed] plot[smooth] coordinates
+      {(0.325,2.319) (0.790,2.244) (1.255,2.174) (1.720,2.115) (2.185,2.073) (2.650,2.057)
+       (3.115,2.073) (3.580,2.115) (4.045,2.174) (4.510,2.244) (4.975,2.319)};
+    \draw[line width=0.85pt,dashed] plot[smooth] coordinates
+      {(0.325,1.381) (0.790,1.456) (1.255,1.526) (1.720,1.585) (2.185,1.627) (2.650,1.643)
+       (3.115,1.627) (3.580,1.585) (4.045,1.526) (4.510,1.456) (4.975,1.381)};
+    % Labels placed cleanly without overlap
+    \node[anchor=west,font=\scriptsize] at (5.00,3.24) {$x_4(t)$};
+    \node[anchor=west,font=\scriptsize] at (5.00,2.34) {$x_3(t)$};
+    \node[anchor=west,font=\scriptsize] at (5.00,1.36) {$x_2(t)$};
+    \node[anchor=west,font=\scriptsize] at (5.00,0.46) {$x_1(t)$};
+  \end{scope}
+
+  % Panel (b): Symmetric-dilation singularity curves in (f,g) in (0, 1/4)^2
+  % Map f,g in [0, 0.25] -> [0, 3.35] (scale 13.4) with wide clean right margin for labels
+  \begin{scope}[shift={(7.7,0.15)}]
+    \node[anchor=south west,font=\small\bfseries] at (-0.15,3.47) {(b) Symmetric-dilation locus \eqref{eq:dilations}};
+    \draw[line width=0.55pt] (0,0) rectangle (3.35,3.35);
+    \node[below] at (1.675,-0.38) {$f$};
+    \node[left] at (-0.42,1.675) {$g$};
+    \draw (0,0) -- (0,-0.08) node[below,font=\scriptsize] {$0$};
+    \draw (1.117,0) -- (1.117,-0.08) node[below,font=\scriptsize] {$\tfrac{1}{12}$};
+    \draw (2.144,0) -- (2.144,-0.08) node[below,font=\scriptsize] {$\tfrac{4}{25}$};
+    \draw (3.35,0) -- (3.35,-0.08) node[below,font=\scriptsize] {$\tfrac{1}{4}$};
+    \draw (0,0) -- (-0.08,0) node[left,font=\scriptsize] {$0$};
+    \draw (0,1.117) -- (-0.08,1.117) node[left,font=\scriptsize] {$\tfrac{1}{12}$};
+    \draw (0,2.144) -- (-0.08,2.144) node[left,font=\scriptsize] {$\tfrac{4}{25}$};
+    \draw (0,3.35) -- (-0.08,3.35) node[left,font=\scriptsize] {$\tfrac{1}{4}$};
+
+    % Curve 1: f*g = 1/144 (scale 13.4)
+    \draw[line width=1.1pt] plot[smooth] coordinates
+      {(0.372,3.350) (0.558,2.233) (0.744,1.675) (0.838,1.489) (1.117,1.117)
+       (1.489,0.838) (2.233,0.558) (3.350,0.372)};
+    % Curve 2: (1-4f)(1-4g) = 4/9 (scale 13.4)
+    \draw[line width=1.05pt,dashed] plot[smooth] coordinates
+      {(0.000,1.861) (0.402,1.658) (0.838,1.365) (1.117,1.117) (1.365,0.838) (1.658,0.402) (1.861,0.000)};
+
+    % Highlighted points with zero-overlap callouts:
+    % P1 = (1/16, 1/9) = (0.838, 1.489) -> leader up-right to clean upper-center interior
+    \fill (0.838,1.489) circle (1.9pt);
+    \draw[thin] (0.838,1.489) -- (1.02,2.85) node[anchor=west,font=\scriptsize,align=left] {$(1/16,1/9)$\\[-1pt]irred.};
+    % P2 = (1/16, 11/108) = (0.838, 1.365) -> leader down-left to clean bottom-left interior
+    \fill[white] (0.838,1.365) circle (1.9pt);
+    \draw[line width=0.8pt] (0.838,1.365) circle (1.9pt);
+    \draw[thin] (0.838,1.365) -- (0.62,0.76);
+    \node[anchor=north,font=\scriptsize] at (0.80,0.76) {$(1/16,\tfrac{11}{108})$};
+    % P3 = (1/12, 1/12) = (1.117, 1.117) -> leader right to box exterior
+    \fill (1.117,1.117) circle (2.0pt);
+    \draw[thin] (1.117,1.117) -- (3.52,1.58) node[anchor=west,font=\scriptsize] {$(1/12,1/12)$};
+    % P4 = (4/25, 4/25) = (2.144, 2.144) -> leader right to box exterior
+    \draw[line width=0.9pt] (2.06,2.06) -- (2.23,2.23) (2.06,2.23) -- (2.23,2.06);
+    \draw[thin] (2.24,2.18) -- (3.52,2.40) node[anchor=west,font=\scriptsize,align=left] {$(4/25,4/25)$\\[-1pt]smooth $\Disc=0$};
+
+    % Curve legend neatly stacked outside right margin with generous spacing
+    \draw[line width=1.1pt] (3.52,0.98) -- (3.92,0.98) node[anchor=west,font=\scriptsize] {$fg=\tfrac{1}{144}$};
+    \draw[line width=1.05pt,dashed] (3.52,0.34) -- (3.92,0.34) node[anchor=west,font=\scriptsize,align=left] {$(1{-}4f)(1{-}4g)$\\[-1pt]$=\tfrac{4}{9}$};
+  \end{scope}
+\end{tikzpicture}
+\phantomsection\label{def:xj}
+\caption{(a)~Real fiber roots $x_1(t)<x_2(t)<x_3(t)<x_4(t)$ of the absolutely irreducible singular quartic at
+$(f,g)=(1/16,1/9)$ ($U=1$, $V=(1+t)^2$), showing the joining line $x=\ell(1,t)=0$ (thick, on the $t$-axis) passing strictly inside the shaded
+middle gap $(x_2(t),x_3(t))$ for all $t\in\RR$ (\cref{thm:types}(2)). (b)~Exact nonreal-singularity curves
+$fg=1/144$ (solid) and $(1-4f)(1-4g)=4/9$ (dashed) in the symmetric-dilation square $(f,g)\in(0,1/4)^2$
+(\cref{prop:symmetric}), showing the irreducible point $(1/16,1/9)$, the second-branch point $(1/16,11/108)$, their
+intersection $(1/12,1/12)$, where $p$ vanishes at the singular parameter, and the smooth repeated-discriminant point $(4/25,4/25)$ outside both curves.}
+\label{fig:quartic_geom}
+\end{figure}
+
+\subsection{Outline}\label{sec:outline}
+
+\Cref{sec:proofs} proves \cref{thm:types,thm:gcd}, deriving the centered coefficient formula \eqref{eq:coeff}, the
+joining-line dichotomy, the definite quadratic-square sign and middle-gap theorem, and the $3\times 6$ remainder-matrix
+elimination criterion. \Cref{sec:examples} proves \cref{prop:restrictions,prop:symmetric}, constructs the stationary
+input and both-shapes-changing examples, and establishes boundary counterexamples showing that initial simplicity and
+real-rootedness cannot be dropped. \Cref{sec:open} states two questions left open.
+
+\section{Proofs of the coefficient dichotomy and elimination tests}\label{sec:proofs}
+
+\begin{proof}[Proof of \cref{thm:types}]
+We first establish the centered representation \eqref{eq:coeff}. Write $x=X-\bar a-\bar b-t(\bar u+\bar v)$. In the
+expansion of $\frac{1}{24}\sum_{\sigma\in S_4}\prod_{k=1}^4(x - A_k - B_{\sigma(k)})$ at $(Y,T)=(1,t)$ (where \phantomsection\label{def:AkBk}
+$A_k,B_k$ denote the $k$-th coordinates of $A,B$), fix a subset of $i$ first-input indices and a subset of $j$
+second-input labels ($i+j\le 4$). For a uniformly random $\sigma\in S_4$, the preimage under $\sigma$ of the $j$ chosen
+second-input labels is uniformly distributed over all $\binom{4}{j}$ subsets
+of $\{1,2,3,4\}$ of size $j$; it is disjoint from the $i$ chosen first-input indices with probability
+$\binom{4-i}{j}/\binom{4}{j}$. Summing over all subsets of sizes $i$ and $j$ yields the coefficient
+\[
+  (-1)^{i+j}\frac{\binom{4-i}{j}}{\binom{4}{j}}\,e_i(A)e_j(B)
+  \ =\ (-1)^{i+j}\frac{(4-i)!(4-j)!}{4!(4-i-j)!}\,e_i(A)e_j(B)
+\]
+of $x^{4-i-j}$. Because $A$ and $B$ are centered, $e_1(A)=e_1(B)=0$, so the only surviving mixed term has $i=j=2$, with
+weight $\binom{2}{2}/\binom{4}{2}=1/6$. This proves \eqref{eq:coeff} and $F(X,t)=G(X-\bar a-\bar b-t(\bar u+\bar v),t)$.
+Since the real affine shear $(X,t)\mapsto(x,t)$ is invertible with triangular Jacobian of determinant $1$, it
+preserves the simultaneous vanishing of the polynomial and both partial derivatives, as well as the condition
+$t\in\CC\setminus\RR$.
+
+By real-rootedness preservation for finite free additive convolution, a theorem of Walsh~\cite{Wal22} (see
+also~\cite{MSS22} and~\cite[Proposition~2.16]{Fuj26}), the quartic $H(x,Y,T)$ is real-rooted in $x$ for every nonzero real parameter direction $(Y,T)$. By
+Fujie's multiplicity theorem~\cite[Propositions~3.6 and~3.8]{Fuj26}, a repeated root of \phantomsection\label{def:p12}$p_1\boxplusfour p_2$ arises
+only from a pair of input roots whose multiplicities sum to at least $6$; hence even a single simple input at $t=0$
+guarantees that the four initial roots $d$ of $G(x,0)$ are real and pairwise distinct, so $G_x(d,0)\neq 0$ at each of
+them. Since $H$ is monic of degree $4$ in $x$, any real linear factor of $H$ has a nonzero $x$-coefficient and, after
+scaling, takes the graph-line form $x-\ell(Y,T)$ with $\ell(Y,T)=dY+mT$. Evaluating $H(\ell,1,0)=0$ forces $G(d,0)=0$,
+and differentiating $t\mapsto G(d+mt,t)\equiv 0$ at $t=0$ forces $G_t(d,0)+mG_x(d,0)=0$, uniquely determining
+$m=-G_t(d,0)/G_x(d,0)$. Therefore the retention test $H(\ell,Y,T)\equiv 0$ detects all real linear factors of $H$.
+
+Now suppose \phantomsection\label{def:x0t0}$(x_0,t_0)$ is a singular point of $G$ with $t_0\in\CC\setminus\RR$. Because
+$G$ has real coefficients, the conjugate point $(\overline{x_0},\overline{t_0})$ is also singular, and since
+$t_0\neq\overline{t_0}$ there is a unique affine line through both points: it is a real graph line $x=\ell(1,t)$ with
+real coefficients $d,m\in\RR$ determined by $\ell(1,t_0)=x_0$ and $\ell(1,\overline{t_0})=\overline{x_0}$. Let
+$Q(1,t)=(t-t_0)(t-\overline{t_0})=t^2+\alpha t+\beta$ be the monic real quadratic with roots $t_0,\overline{t_0}$, so
+$\alpha^2<4\beta$, and homogenize to $Q(Y,T)=T^2+\alpha YT+\beta Y^2$. In the shifted coordinate
+\phantomsection\label{def:zshift}$z:=x-\ell(1,t)$, the maximal ideals $(z,t-t_0)$ and $(z,t-\overline{t_0})$ of
+$\CC[z,t]$ are comaximal with product $(z,Q(1,t))$. Simultaneous vanishing of $G,G_x,G_t$ at both points is equivalent
+to membership of $G(z+\ell(1,t),t)$ in $(z,Q(1,t))^2=(z^2,zQ(1,t),Q(1,t)^2)$, i.e.\ precisely to divisibility of the
+$z^0$-coefficient $G(\ell(1,t),t)$ by $Q(1,t)^2$ and divisibility of the $z^1$-coefficient $G_x(\ell(1,t),t)$ by
+$Q(1,t)$. Homogenizing (note that $Q$ has $T^2$-coefficient $1$, so it is not divisible by $Y$) gives
+$Q^2\mid H(\ell,Y,T)$ and $Q\mid H_x(\ell,Y,T)$ in $\RR[Y,T]$.
+
+Suppose first that $H$ has at least one retained real graph-line factor \phantomsection\label{def:ell0}$x-\ell_0(Y,T)$, and write
+\phantomsection\label{def:Hres}$H=(x-\ell_0)H_{\mathrm{res}}$ where $H_{\mathrm{res}}$ is a monic real cubic in $x$. If the conjugate pair
+$\{(x_0,t_0),(\overline{x_0},\overline{t_0})\}$ did not lie on $x=\ell_0$, then $x-\ell_0$ would be nonzero at both
+points, so by the product rule both points would be singular on $H_{\mathrm{res}}=0$. Restricting the degree-$3$ form
+$H_{\mathrm{res}}$ to their joining line $x=\ell$ would then yield a binary cubic divisible by the degree-$4$ form
+$Q^2$, forcing $H_{\mathrm{res}}(\ell,Y,T)\equiv 0$, hence $H(\ell,Y,T)\equiv 0$. Consequently, whenever at least one
+real graph-line factor exists, the joining line of every nonreal singular pair is itself a retained factor.
+
+On a retained line $\ell$, differentiating $H=(x-\ell)H_{\mathrm{res}}$ shows that
+$H_x(\ell,Y,T)=4\ell^3+2p\ell+q=H_{\mathrm{res}}(\ell,Y,T)$ is a real binary cubic that does not vanish at $(1,0)$
+because $G_x(d,0)\neq 0$. A nonzero real binary cubic \phantomsection\label{def:B3}$B_3(Y,T)$ admits a definite real binary quadratic factor if and
+only if $\Disc(B_3)<0$. Indeed, a definite quadratic divisor means $B_3$ has one simple real projective root and one
+conjugate pair of simple nonreal projective roots; choosing real projective coordinates in which all three roots are
+finite changes $\Disc(B_3)$ by the sixth power of the coordinate-change determinant (which is strictly positive) and
+evaluates the standard squared product of root differences, which is strictly negative for one conjugate pair, strictly
+positive for three distinct real roots, and zero whenever $B_3$ has a repeated projective root. Because a definite
+binary quadratic cannot vanish at the real projective point $[0:1]$, both of its roots lie in the finite chart $Y=1$.
+This proves necessity in case~1.
+
+Suppose next that no real linear form is retained. Then the restriction $H(\ell,Y,T)$ of $H$ to the joining line of a
+nonreal singular pair is a nonzero binary quartic divisible by $Q^2$, so $H(\ell,Y,T)=cQ^2$ for some nonzero real
+constant $c\in\RR\setminus\{0\}$, while $Q\mid H_x(\ell,Y,T)$ writes $4\ell^3+2p\ell+q=QL$ for a real linear form $L$
+(possibly zero). Because $Q$ is definite, $H(\ell,Y,T)$ never vanishes on the unit circle $S^1=\{(Y,T)\in\RR^2:Y^2+T^2=1\}$.
+Let \phantomsection\label{def:Ndir}$N(Y,T)$ denote the number of real roots of $x\mapsto H(x,Y,T)$ strictly less than
+$\ell(Y,T)$, counted with multiplicity. Since $H(x,Y,T)$ is real-rooted on $S^1$ and never vanishes at $x=\ell(Y,T)$,
+continuity of the four ordered real roots implies that $N(Y,T)$ is locally constant on the connected circle $S^1$,
+hence constant. On the other hand, total homogeneity $H(-x,-Y,-T)=H(x,Y,T)$ and linearity $\ell(-Y,-T)=-\ell(Y,T)$
+imply that the roots of $H(\,\cdot\,,-Y,-T)$ are the negatives of the roots of $H(\,\cdot\,,Y,T)$, so
+$N(-Y,-T)=4-N(Y,T)$. Therefore $N(Y,T)=2$ identically on $S^1$: in every nonzero real parameter direction $(Y,T)$,
+precisely two roots lie strictly below $\ell(Y,T)$ and two lie strictly above $\ell(Y,T)$. Thus the monic quartic
+$H(\ell(Y,T),Y,T)$ is a product of two positive and two negative factors, hence strictly positive on $S^1$, proving
+$c>0$ and the strict middle-gap assertion in case~2.
+
+Conversely, let $\ell$ be a retained line with $\Disc(4\ell^3+2p\ell+q)<0$ in case~1 (so $Q\mid H_x(\ell,Y,T)$ for a
+definite monic quadratic $Q$, while $H(\ell,Y,T)\equiv 0$), or let $(\ell,Q,L,c)$ satisfy \eqref{eq:square} with
+$Q$ definite and $c>0$ in case~2. In either case $Q(1,t)$ has a conjugate pair of nonreal roots $t_0,\overline{t_0}$,
+and at $x_0=\ell(1,t_0)$ we have both $G(x_0,t_0)=0$ and $G_x(x_0,t_0)=0$, while the restriction
+$t\mapsto G(\ell(1,t),t)$ vanishes to order at least $2$ at $t_0$. By the chain rule,
+$0=\left.\frac{d}{dt}G(\ell(1,t),t)\right|_{t=t_0}=G_t(x_0,t_0)+m G_x(x_0,t_0)=G_t(x_0,t_0)$, so $(x_0,t_0)$ and its
+conjugate are nonreal singular points of $G$. Finally, the middle-gap argument above applies to any $\ell$ satisfying
+\eqref{eq:square} with $c>0$ and $Q$ definite because $H(\ell,Y,T)=cQ^2>0$ on $S^1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:gcd}]
+From \eqref{eq:HG} and \eqref{eq:CRJ}, we have the exact polynomial identities in $\RR[t][x]$
+\[
+  G_x\ =\ 4C,\qquad G\ =\ xC + R,\qquad G_t\ =\ J.
+\]
+Hence, for any complex parameter $t_0\in\CC$, a complex number $x_0\in\CC$ satisfies
+$G(x_0,t_0)=G_x(x_0,t_0)=G_t(x_0,t_0)=0$ if and only if $x_0$ is a common root of $C(x,t_0)$, $R(x,t_0)$, and
+$J(x,t_0)$, proving part~(3).
+
+Because $C(x,t)$ is monic of degree $3$ in $x$, Euclidean division by $C$ in $\RR[t][x]$ involves no denominators in
+$t$ and therefore commutes with specialization $t\mapsto t_0$ for every $t_0\in\CC$ (even when $C(x,t_0)$ has multiple
+roots). In the $3$-dimensional quotient algebra $\CC[x]/(C(x,t_0))$ with basis $(1,x,x^2)$, the six columns of
+$M(t_0)$ represent the classes of $R,xR,x^2R,J,xJ,x^2J$, which span the ideal generated by $R(\,\cdot\,,t_0)$ and
+$J(\,\cdot\,,t_0)$ inside $\CC[x]/(C(x,t_0))$. By the Euclidean algorithm in the principal ideal domain $\CC[x]$, this
+ideal is proper (equivalently, $\operatorname{rank} M(t_0)<3$) if and only if $\gcd(C(x,t_0),R(x,t_0),J(x,t_0))$ has
+positive degree, i.e.\ if and only if $t_0$ lies beneath a singular point of $G$.
+
+The first three columns of $M(t)$ form the matrix of multiplication by $R$ on $\RR[t][x]/(C)$ in the basis $(1,x,x^2)$,
+whose determinant is the Sylvester resultant $\Res_x(C,R)$. Since $G=xC+R$ and $G_x=4C$ with $\deg_x G=4$ and
+$\deg_x G_x=3$, standard properties of the resultant give
+\[
+  \Res_x(C,R)\ =\ \Res_x(C,G)\ =\ (-1)^{3\cdot 4}\Res_x(G,C)\ =\ 4^{-4}\Res_x(G,G_x)\ =\ 4^{-4}\Disc_x(G),
+\]
+using $(-1)^{4\cdot 3/2}=+1$ in the definition of the quartic discriminant. Because $G(x,0)$ is simple by
+\cref{thm:types}, $\Disc_x(G)(0)\neq 0$, so the first $3\times 3$ minor is nonzero at $t=0$. Thus $D(t)$ is well
+defined, divides $\Disc_x(G)(t)$, and satisfies $D(0)\neq 0$. Giving $(p,q,r)$ their natural root-scaling weights
+$(2,3,4)$, the quartic discriminant is isobaric of weight $12$, so $\deg_t\Disc_x(G)\le 12$ and consequently
+$\deg D\le 12$, proving part~(1).
+
+Finally, $\operatorname{rank} M(t_0)<3$ holds if and only if every $3\times 3$ minor of $M$ vanishes at $t_0$. Over the
+principal ideal domain $\RR[t]$ (and hence over $\CC[t]$), the common complex zero set of the nonzero $3\times 3$
+minors coincides exactly with the complex zero set of their monic gcd $D(t)$. Therefore $F$ admits a nonreal
+singularity if and only if $D$ has a nonreal root. Passing to the squarefree part \phantomsection\label{def:Dsf}$D_{\mathrm{sf}}:=D/\gcd(D,D')$
+removes multiplicities without changing the set of distinct complex roots, so $D$ has a nonreal root if and only if the
+exact Sturm real-root count of $D_{\mathrm{sf}}$ is strictly less than $\deg D_{\mathrm{sf}}$, proving part~(2).
+\end{proof}
+
+\section{Motion restrictions, symmetric dilations, and examples}\label{sec:examples}
+
+\begin{proof}[Proof of \cref{prop:restrictions}]
+For~(1), if $(u^\circ,v^\circ)=\lambda(a^\circ,b^\circ)$, then $A=(Y+\lambda T)a^\circ$ and $B=(Y+\lambda T)b^\circ$,
+so $H(x,Y,T)=(Y+\lambda T)^4 G\bigl(x/(Y+\lambda T),0\bigr)$. Every nonreal fiber $t\in\CC\setminus\RR$ has
+$1+\lambda t\neq 0$ and four distinct roots \phantomsection\label{def:dj}$(1+\lambda t)d_j$, where $d_1,\dots,d_4$ are the roots of $G(x,0)$,
+hence no nonreal singularity.
+
+For~(2), after removing independent translations of the two inputs, assume without loss of generality that only $a_1$
+moves linearly with $t$ while $a_2,a_3,a_4$ and $b_1,b_2,b_3,b_4$ are constant. Every term in the permutation sum
+\eqref{eq:F_def} is affine in $t$, so the uncentered polynomial takes the form
+\phantomsection\label{def:P0P1}$P_0(X)+tP_1(X)$ with $P_0,P_1\in\RR[X]$ and $P_0(X)=F(X,0)$ real-rooted and simple. At
+any singular point $(X_0,t_0)$, the $t$-derivative gives $P_1(X_0)=0$, whence $P_0(X_0)=0$. Write $P_{0,X}$ and $P_{1,X}$
+for their derivatives in $X$. Simplicity and real-rootedness of $P_0$ force $X_0\in\RR$ and $P_{0,X}(X_0)\neq 0$,
+while $P_{1,X}(X_0)\in\RR$. Then the $X$-derivative equation $P_{0,X}(X_0)+t_0 P_{1,X}(X_0)=0$ either has no solution
+(when $P_{1,X}(X_0)=0$) or forces $t_0=-P_{0,X}(X_0)/P_{1,X}(X_0)\in\RR$.
+
+For~(3), suppose $x-\ell(Y,T)$ is a retained real graph-line factor of $H=(x-\ell)H_{\mathrm{res}}$. Its restricted
+derivative $H_x(\ell,Y,T)=H_{\mathrm{res}}(\ell,Y,T)$ is a real binary cubic that does not vanish at $(1,0)$. Because
+its degree is odd, $H_{\mathrm{res}}(\ell,Y,T)$ vanishes at some real projective parameter direction
+\phantomsection\label{def:YTstar}$[Y_*:T_*]\in\PP^1(\RR)$. At that direction, $x=\ell(Y_*,T_*)$ is a common root of $x-\ell$ and $H_{\mathrm{res}}$,
+giving a repeated real root of the output fiber $H(x,Y_*,T_*)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:symmetric}]
+Write the centered initial roots as $\pm\alpha_1,\pm\alpha_2$ ($\alpha_1>\alpha_2>0$) and
+$\pm\beta_1,\pm\beta_2$ ($\beta_1>\beta_2>0$). Then $e_2(a^\circ)=-(\alpha_1^2+\alpha_2^2)<0$,
+$e_4(a^\circ)=\alpha_1^2\alpha_2^2>0$, and the strict AM--GM inequality gives
+$f=\alpha_1^2\alpha_2^2/(\alpha_1^2+\alpha_2^2)^2\in(0,1/4)$; similarly $g\in(0,1/4)$. Because $s$ and $w$ are linearly
+independent real linear forms, they never vanish simultaneously on $\PP^1(\RR)$. Hence in every real projective
+direction at least one of the two inputs remains simple, so by Fujie's multiplicity
+theorem~\cite[Propositions~3.6 and~3.8]{Fuj26} every real projective output fiber is simple. By
+\cref{prop:restrictions}(3), $H$ cannot possess a real graph-line factor.
+
+With $U=-e_2(a^\circ)s^2$ and $V=-e_2(b^\circ)w^2$, symmetry yields $e_3(A)=e_3(B)=0$, so \eqref{eq:coeff} simplifies
+to the even quartic
+\[
+  p\ =\ -(U+V),\qquad q\ =\ 0,\qquad r\ =\ fU^2 + \tfrac{1}{6}UV + gV^2.
+\]
+Here $G_x=2x(2x^2+p)$. A singularity at $x=0$ is equivalent to $r=r'=0$, whereas a singularity at $x\neq 0$ is
+equivalent to $x^2=-p/2$ (with $p\neq 0$) together with $E=E'=0$, where $E=p^2-4r=(1-4f)U^2+\frac{4}{3}UV+(1-4g)V^2$
+(since substituting $x^2=-p/2$ yields $G=-E/4$ and $G_t=-E'/4$). Note that if $E=E'=0$ occurs at a parameter where
+$p=0$, then $4r=p^2-E=0$ and $4r'=2pp'-E'=0$ as well, so the singularity is already captured at $x=0$.
+
+At every nonreal affine parameter $t\in\CC\setminus\RR$, both real linear forms $s(1,t)$ and $w(1,t)$ are nonzero, so
+$U(1,t)$ and $V(1,t)$ are nonzero and the ratio
+\[
+  \frac{U(1,t)}{V(1,t)}\ =\ \frac{e_2(a^\circ)}{e_2(b^\circ)}\left(\frac{s(1,t)}{w(1,t)}\right)^2
+\]
+is a positive constant multiple of the square of a nonconstant real M\"obius transformation $s(1,t)/w(1,t)$ (whose
+determinant is nonzero by linear independence of $s,w$). Therefore $U/V$ takes finite nonzero values and has nonzero
+derivative at every $t\in\CC\setminus\RR$. Consequently, $r$ (resp.\ $E$) has a repeated nonreal zero if and only if
+the corresponding binary quadratic in $(U,V)$ has a repeated root:
+\phantomsection\label{def:DiscUV}%
+\begin{align*}
+  \Disc_{(U,V)}(r)\ =\ \tfrac{1}{36}-4fg\ =\ 0\ &\iff\ fg\ =\ \tfrac{1}{144},\\
+  \Disc_{(U,V)}(E)\ =\ \tfrac{16}{9}-4(1-4f)(1-4g)\ =\ 0\ &\iff\ (1-4f)(1-4g)\ =\ \tfrac{4}{9}.
+\end{align*}
+When either discriminant vanishes, the unique repeated ratio value $U/V$ is strictly negative (namely $-1/(12f)<0$ for
+$r$, and $-2/(3(1-4f))<0$ for $E$), because $f,g\in(0,1/4)$ keeps all coefficients positive. The preimages under
+$U/V$ of any negative real number satisfy $(s/w)^2<0$, yielding a conjugate pair of nonreal finite parameters $t_0,\overline{t_0}$
+(note that a real projective root $[0:1]$ would give real $s/w$). This establishes \eqref{eq:dilations}.
+
+\emph{Proof of~\textup{(1)}.} At $(f,g)=(1/16,1/9)$, we have $fg=1/144$ while $(1-4f)(1-4g)=5/12\neq 4/9$, so
+$r=(\frac{1}{4}U+\frac{1}{3}V)^2$ gives a conjugate pair of nonreal singularities at $x=0$, $U/V=-4/3$. To show that
+$H$ is absolutely irreducible over $\CC[x,Y,T]$, suppose \phantomsection\label{def:H12}$H=H_1 H_2$ is a nontrivial factorization in $\CC[x,Y,T]$.
+Because the leading $x$-coefficients of $H_1$ and $H_2$ multiply to $1$, each leading coefficient is a nonzero constant
+in $\CC$, so we may normalize $H_1,H_2$ to be monic in $x$ with homogeneous total degrees equal to their $x$-degrees
+(by comparing lowest and highest total-degree components). In every real parameter direction $(Y,T)$, all roots of $H$
+are real, so the roots of $H_1$ and $H_2$ are real as well; thus the imaginary parts of every coefficient of $H_1$ and
+$H_2$ vanish identically on $\RR^2$ and hence vanish identically as polynomials, forcing $H_1,H_2\in\RR[x,Y,T]$. Since
+$H$ has no real linear factor in $x$, any factorization must be into two real monic quadratics in $x$ of total
+degree $2$:
+\[
+  H(x,Y,T)\ =\ (x^2 + K x + M_1)(x^2 - K x + M_2),
+\]
+where \phantomsection\label{def:KM}$K$ is a real binary linear form and $M_1,M_2$ are real binary quadratic forms in
+$(Y,T)$. Comparing the $x^1$-coefficient gives $K(M_2-M_1)=0$.
+\begin{itemize}
+\item If $K\equiv 0$, then $p=M_1+M_2$ and $r=M_1 M_2$, whence $E=p^2-4r=(M_1-M_2)^2$ would be a square in
+$\RR[Y,T]$. However, $(1-4f)(1-4g)=5/12<4/9$ implies that the quadratic $(1-4f)U^2+\frac{4}{3}UV+(1-4g)V^2$ has
+two distinct negative finite roots for $U/V$, and $U/V$ is unramified over every negative finite value, so $E$ has four
+simple projective zeros and cannot be a square.
+\item If $M_1\equiv M_2$, then $M_1^2=r=(\frac{1}{4}U+\frac{1}{3}V)^2$ gives $M_1=\pm(\frac{1}{4}U+\frac{1}{3}V)$, and
+comparing $x^2$-coefficients gives
+\[
+  K^2\ =\ 2M_1 - p\ =\ (1\pm 2\sqrt{f})U + (1\pm 2\sqrt{g})V.
+\]
+Since $f,g<1/4$, both coefficients $1\pm 2\sqrt{f}>0$ and $1\pm 2\sqrt{g}>0$ are strictly positive; because $s,w$ are
+linearly independent, $K^2$ would be a positive definite binary quadratic, contradicting the fact that every real
+binary linear form $K$ vanishes in some real projective direction.
+\end{itemize}
+Hence $H$ is absolutely irreducible over $\CC[x,Y,T]$.
+
+\emph{Proof of~\textup{(2)}.} At $(f,g)=(4/25,4/25)$, $fg=16/625\neq 1/144$ and $(1-4f)(1-4g)=81/625\neq 4/9$, so
+\eqref{eq:dilations} fails and $H$ has no nonreal singularities (and no real singularities either, since real fibers are
+simple), giving $D(t)=1$. Writing an even quartic as $(x^2-z_1)(x^2-z_2)$ with \phantomsection\label{def:z12}$z_1+z_2=-p$
+and $z_1 z_2=r$, the six pairwise squared differences of its four roots $\pm\sqrt{z_1},\pm\sqrt{z_2}$ multiply to
+$4z_1\cdot 4z_2\cdot(z_1-z_2)^4 = 16rE^2$, giving $\Disc_x(G)=16rE^2$. For $(f,g)=(4/25,4/25)$, the quadratic
+$\frac{9}{25}U^2+\frac{4}{3}UV+\frac{9}{25}V^2$ has positive discriminant $\frac{16}{9}-\frac{324}{625}>0$ and does not
+vanish at $U/V=-1$ (where its value is $\frac{18}{25}-\frac{4}{3}\neq 0$). Thus $E$ has four simple nonreal zeros
+where $p\neq 0$ and $E'\neq 0$: each is a double zero of $\Disc_x(G)=16rE^2$, yet the two double fiber roots
+$x=\pm\sqrt{-p/2}$ satisfy $G_t=-E'/4\neq 0$ and are therefore smooth ramification points.
+\end{proof}
+
+We complement \cref{prop:symmetric} with explicit examples illustrating Case~1 (with a real collision at projective
+infinity), a Case~2 motion in which the shape ratios of \emph{both} inputs vary with $t$, and examples showing that
+neither initial simplicity nor real-rootedness can be dropped from \cref{thm:types}.
+
+\begin{example}[Stationary input and moving opposite pair --- Case~1 with collision at infinity]\label{ex:stationary}
+Keep the first input stationary at $\{\pm 1,\pm\sqrt{2}\}$ ($e_2(A)=-3$, $e_3(A)=0$, $e_4(A)=2$) and take the moving
+second input $\{\pm\sqrt{3/8},\pm(t+2)\}$ ($e_2(B)=-\frac{3}{8}-(t+2)^2$, $e_3(B)=0$, $e_4(B)=\frac{3}{8}(t+2)^2$).
+Equation \eqref{eq:coeff} gives
+\[
+  G(x,t)\ =\ \bigl(x^2-\tfrac{7}{8}\bigr)\bigl(x^2-\tfrac{5}{2}-(t+2)^2\bigr).
+\]
+There are two retained real graph lines \phantomsection\label{def:ellpm}$\ell_\pm(Y,T)=\pm\sqrt{7/8}\,Y$, each meeting the residual quadratic factor at
+the nonreal parameters $t=-2\pm\mathrm{i}\sqrt{13/8}$ (where \phantomsection\label{def:imag}$\mathrm{i}^2=-1$). Along
+each retained line, the binary cubic $4\ell_\pm^3+2p\ell_\pm+q=-2\ell_\pm\bigl((T+2Y)^2+\frac{13}{8}Y^2\bigr)$ has
+its real projective zero at $[Y:T]=[0:1]$ (so the affine restriction has degree two while the binary cubic discriminant
+is strictly negative, reflecting the definite quadratic factor $Q(1,t)=(t+2)^2+\frac{13}{8}$ of discriminant
+$-\frac{13}{2}<0$). By \cref{thm:gcd}, $D(t)=Q(1,t)^2$ and the fiber gcd modulo $Q(1,t)$ is $x^2-\frac{7}{8}$.
+\end{example}
+
+\begin{example}[Both input shapes varying --- Case~2 with non-dilational inputs]\label{ex:both_shapes}
+Set $s=Y$ and $w=2Y+T$, and take the centered input configurations $\{\pm s,\pm w\}$ and
+$\{\pm(s+w)/\sqrt{2},\pm(s-w)/\sqrt{2}\}$. Both initial configurations at $t=0$ are simple ($\{\pm 1,\pm 2\}$ and
+$\{\pm 3/\sqrt{2},\pm 1/\sqrt{2}\}$), and the shape ratio of each input varies with $t$.
+Writing \phantomsection\label{def:Sform}$S:=s^2+w^2=Y^2+(2Y+T)^2$, we have $e_2(A)=e_2(B)=-S$, $e_3(A)=e_3(B)=0$,
+$e_4(A)=s^2 w^2$, and $e_4(B)=\frac{1}{4}(s^2-w^2)^2$, so $e_4(A)+e_4(B)=\frac{1}{4}S^2$ and \eqref{eq:coeff} yields
+\[
+  H(x,Y,T)\ =\ x^4 - 2S x^2 + \tfrac{5}{12}S^2.
+\]
+Here $H$ factors over $\RR[x,Y,T]$ as $\bigl(x^2-(1+\sqrt{7/12})S\bigr)\bigl(x^2-(1-\sqrt{7/12})S\bigr)$, so $H$ has
+no real graph-line factor (since $S$ is positive definite). The joining line $\ell\equiv 0$ satisfies \eqref{eq:square}
+with $Q(Y,T)=S(Y,T)$, $c=5/12>0$, and $L\equiv 0$, yielding nonreal singularities at $(x,t)=(0,-2\pm\mathrm{i})$.
+\end{example}
+
+\begin{remark}[Initial simplicity and real-rootedness]\label{rem:hypotheses}
+Neither initial output simplicity nor real-rootedness can be dropped from \cref{thm:types}:
+\begin{enumerate}
+\item \emph{Initial output simplicity.} By~\cite[Propositions~3.6 and~3.8]{Fuj26}, one simple input suffices (for
+instance, $a=(0,0,1,2)$ and $b=(-2,-1,1,2)$ produce a simple initial output fiber with $\Disc_x(G)(0)>0$ and
+$D(0)\neq 0$). If both inputs have repeated roots with multiplicity sum at least $6$, however, the base fiber can fail
+to be simple: for constant inputs $a=(0,0,0,0)$ and $b=(0,0,1,2)$, equation \eqref{eq:F_def} yields
+$F(X,t)=X^2(X-1)(X-2)$, whose repeated factor makes every $3\times 3$ minor of $M(t)$ vanish.
+\item \emph{Real-fiber hyperbolicity.} Real-rootedness in every real parameter direction is essential for the positive
+sign $c>0$ and middle-gap location in \cref{thm:types}(2). With $Q=Y^2+T^2$, the non-hyperbolic real quartic
+\[
+  H(x,Y,T)\ =\ x^4 - 25Y^2 x^2 + 60 Y Q x - 36 Q^2
+\]
+has simple real initial roots $(-6,1,2,3)$ at $T=0$ and no real graph-line factor (since $G_t(x,0)\equiv 0$ forces
+slope $0$ for every candidate line while $H(d,1,t)$ has leading term $-36t^4$). Its nonreal singular pair at
+$(x,t)=(0,\pm\mathrm{i})$ satisfies \eqref{eq:square} along $\ell\equiv 0$ with \emph{negative} square constant
+$c=-36<0$ and only one initial root ($-6$) below $\ell(1,0)=0$ instead of two.
+\end{enumerate}
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+Two parts of~\cite[Question~8.3]{HH26} beyond the degree-four classification above are not settled here:
+\begin{enumerate}
+\item \textbf{Complex irreducible factors in degree four.} \Cref{prop:symmetric}(1) and \cref{ex:both_shapes} show
+that finite free quartics without real line factors can be either absolutely irreducible or reducible into two real
+quadratics in $x$. We do not describe, directly in terms of $(a,b,u,v)$, the velocities for which $H$ splits into two
+quadratics over $\RR[x,Y,T]$ (or over $\CC[x,Y,T]$).
+\item \textbf{Nonreal singularities in degree $d\ge 5$.} The real line joining a conjugate pair of nonreal
+singularities restricts $H$ to a binary form of degree $d$ divisible by $Q^2$. The residual factor, of degree $d-4$,
+can have real projective zeros, so the argument for the middle gap in \cref{thm:types}(2) does not carry over. The
+elimination of \cref{thm:gcd} applies with a $(d-1)\times(2d-2)$ remainder matrix modulo $G_x/d$. A coefficient
+description like \cref{thm:types} for $d\ge 5$ remains open.
+\end{enumerate}
+
+\phantomsection\addcontentsline{toc}{section}{Code and data availability}
+\section*{Code and data availability}
+{\sloppy The script \texttt{code/verify\_quartic\_singularities.py} checks, in exact rational arithmetic, the
+coefficient formula \eqref{eq:coeff} on sample motions and the elimination test on sample motions and on the examples
+of \cref{sec:examples}. It and its saved output \texttt{code/verify\_output.txt} are available with the source files and the compiled paper at
+\url{https://github.com/yspennstate/nonreal-singularities-finite-free-quartics}. No observational data were generated
+or analysed. The research methodology is documented at \url{https://github.com/yspennstate/math-brain-public}, and the
+Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\phantomsection\addcontentsline{toc}{section}{Acknowledgments}
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex, Claude (Anthropic) and Gemini (Google), connected to
+Math Brain~\cite{MathBrainRepo} and working inside the Brain Framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\phantomsection\addcontentsline{toc}{section}{Funding}
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\phantomsection\addcontentsline{toc}{section}{Declaration of competing interest}
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus
+Capital is included in the funding declaration above.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Declaration of generative AI and AI-assisted technologies}
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+research problem, set the goals and directed the agents. Background results on finite free convolutions, root
+composition, cumulants, real-rootedness preservation, and root multiplicities are due to Walsh~\cite{Wal22},
+Szeg\H{o}~\cite{Sze22},
+Arizmendi and Perales~\cite{AP18}, Marcus, Spielman, and Srivastava~\cite{MSS22}, and Fujie~\cite{Fuj26}. The open
+problem of characterizing complex factors and nonreal singularities of finite free curves directly in terms of input
+velocities is due to Hashemi and Hyun~\cite[Question~8.3]{HH26}. \Cref{thm:types,thm:gcd} and
+\cref{prop:restrictions,prop:symmetric}, together with the examples and counterexamples in
+\cref{sec:examples}, are proved in this paper and concern the nonreal-singularity part of that question in degree
+four.
+
+OpenAI Codex agents developed the centered coefficient dichotomy, the $3\times 6$ remainder-matrix elimination
+theorem, the motion restrictions, and the symmetric-dilation analysis; they also audited the proofs and primary
+sources, constructed the non-hyperbolic counterexample in \cref{rem:hypotheses}, and ran an independent
+exact-rational replay. Gemini agents (Google) wrote the exact-rational script
+\texttt{code/verify\_quartic\_singularities.py}, drafted the manuscript and figure, and searched for prior work.
+Claude agents (Anthropic) checked the two theorems and two propositions by hand and by exact computation, compared
+the statements attributed to Hashemi and Hyun, Fujie, and Marcus, Spielman, and Srivastava with their arXiv
+versions, searched for prior work, and revised the text, figure, and table of notation. The work was done in
+December 2026. No proof assistant was used. The author takes
+full responsibility for the content of the paper.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+{\footnotesize
+\begin{thebibliography}{10}
+
+\bibitem{AP18}
+O.~Arizmendi and D.~Perales,
+\emph{Cumulants for finite free convolution},
+J.\ Combin.\ Theory Ser.\ A \textbf{155} (2018), 244--266.
+\url{https://doi.org/10.1016/j.jcta.2017.11.012}
+
+\bibitem{Fuj26}
+K.~Fujie,
+\emph{Regularity and convergence properties of finite free convolutions},
+Int.\ J.\ Math.\ \textbf{37} (2026), 2650010.
+\url{https://doi.org/10.1142/S0129167X26500102} (\url{https://arxiv.org/abs/2505.15575})
+
+\bibitem{HH26}
+B.~Hashemi and J.~Hyun,
+\emph{When finite free curves split},
+preprint, September 2026.
+\url{https://arxiv.org/abs/2609.10367}
+
+\bibitem{MSS22}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Finite free convolutions of polynomials},
+Probab.\ Theory Related Fields \textbf{182} (2022), 807--848.
+\url{https://doi.org/10.1007/s00440-021-01105-w}
+
+\bibitem{Sze22}
+G.~Szeg\H{o},
+\emph{Bemerkungen zu einem Satz von J.~H.~Grace \"uber die Wurzeln algebraischer Gleichungen},
+Math.\ Z.\ \textbf{13} (1922), 28--55.
+\url{https://doi.org/10.1007/BF01485280}
+
+\bibitem{Wal22}
+J.~L.~Walsh,
+\emph{On the location of the roots of certain types of polynomials},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{24} (1922), 163--180.
+\url{https://doi.org/10.1090/S0002-9947-1922-1501220-0}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Notation}
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{4pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$d$, $\boxplus_d$ & degree of the two polynomials and finite free additive convolution in that degree & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:degd]{p.~\pageref*{def:degd}}}\\
+$a,b,u,v$ & initial real root vectors and velocity vectors in $\RR^4$ & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:abuv]{p.~\pageref*{def:abuv}}}\\
+$F(X,t)$, $X$, $t$ & uncentered finite free quartic curve, output coordinate, affine parameter & \mbox{\cref{sec:intro}} & (\ref*{eq:F_def}), \mbox{\hyperref[eq:F_def]{p.~\pageref*{eq:F_def}}}\\
+$S_4$, $\sigma$ & symmetric group on four indices and a permutation & \mbox{\cref{sec:intro}} & (\ref*{eq:F_def}), \mbox{\hyperref[def:S4]{p.~\pageref*{def:S4}}}\\
+$\boxplusfour$ & degree-four finite free additive convolution & \mbox{\cref{sec:intro}} & after (\ref*{eq:F_def}), \mbox{\hyperref[def:boxplus]{p.~\pageref*{def:boxplus}}}\\
+$p_a(t)$, $p_b(t)$ & moving monic input polynomials with roots $a_i+tu_i$ and $b_i+tv_i$ & \mbox{\cref{sec:intro}} & after (\ref*{eq:F_def}), \mbox{\hyperref[def:papb]{p.~\pageref*{def:papb}}}\\
+$F_X$, $F_t$, $G_x$, $G_t$, $H_x$, $P_{0,X}$, $P_{1,X}$ & partial derivatives in the indicated variable & \mbox{\cref{sec:intro}} & (\ref*{eq:sing}), \mbox{\hyperref[eq:sing]{p.~\pageref*{eq:sing}}}\\
+$C_w$, $w=u\oplus v$ & finite free curve and joined velocity vector in the notation of Hashemi and Hyun & \mbox{\cref{sec:intro}} & quoted question, \mbox{\hyperref[def:Cw]{p.~\pageref*{def:Cw}}}\\
+$P=(X_0,t_0)$ & singular point over a nonreal parameter $t_0\in\CC\setminus\RR$ & \mbox{\cref{sec:intro}} & (\ref*{eq:sing}), \mbox{\hyperref[def:P]{p.~\pageref*{def:P}}}\\
+$\overline{P}$, $\overline{t_0}$, $\overline{x_0}$ & complex conjugate of the point or number under the bar & \mbox{\cref{sec:intro}} & after (\ref*{eq:sing}), \mbox{\hyperref[def:conj]{p.~\pageref*{def:conj}}}\\
+$\bar w$, $w^\circ$ & coordinate mean $\frac{1}{4}\sum w_i$ and centered vector $w-\bar w(1,1,1,1)$ & \mbox{\cref{sec:setup}} & opening, \mbox{\hyperref[def:wbar]{p.~\pageref*{def:wbar}}}\\
+$Y$, $T$ & homogeneous parameter coordinates ($t=T/Y$) & \mbox{\cref{sec:setup}} & opening, \mbox{\hyperref[def:YT]{p.~\pageref*{def:YT}}}\\
+$\PP^2$ & projective plane with coordinates $[x{:}Y{:}T]$ & \mbox{\cref{sec:setup}} & closing paragraph, \mbox{\hyperref[def:P2]{p.~\pageref*{def:P2}}}\\
+$[Y{:}T]$, $\PP^1(\RR)$ & point of the projective parameter line and its set of real points & \mbox{\cref{sec:setup}} & closing paragraph, \mbox{\hyperref[def:P1]{p.~\pageref*{def:P1}}}\\
+$A$, $B$ & homogeneous centered input vectors $Ya^\circ+Tu^\circ$ and $Yb^\circ+Tv^\circ$ & \mbox{\cref{sec:setup}} & (\ref*{eq:AB}), \mbox{\hyperref[eq:AB]{p.~\pageref*{eq:AB}}}\\
+$e_j$ & $j$-th elementary symmetric polynomial in four variables ($e_0=1$) & \mbox{\cref{sec:setup}} & (\ref*{eq:coeff}), \mbox{\hyperref[def:ej]{p.~\pageref*{def:ej}}}\\
+$p$, $q$, $r$ & real binary coefficient forms of the quartic, of degrees $2,3,4$ (and affine restrictions) & \mbox{\cref{sec:setup}} & (\ref*{eq:coeff}), \mbox{\hyperref[eq:coeff]{p.~\pageref*{eq:coeff}}}\\
+$H(x,Y,T)$, $G(x,t)$, $x$ & centered homogeneous and affine quartics, centered output coordinate & \mbox{\cref{sec:setup}} & (\ref*{eq:HG}), \mbox{\hyperref[eq:HG]{p.~\pageref*{eq:HG}}}\\
+$(\,\cdot\,)'$ & differentiation with respect to the affine parameter $t$ & \mbox{\cref{sec:setup}} & after (\ref*{eq:HG}), \mbox{\hyperref[def:prime]{p.~\pageref*{def:prime}}}\\
+$d$, $m$, $\ell(Y,T)$ & initial fiber root, tangent slope $-G_t(d,0)/G_x(d,0)$, graph-line form $dY+mT$ & \mbox{\cref{sec:results}} & Thm.~\ref*{thm:types}, \mbox{\hyperref[def:dm]{p.~\pageref*{def:dm}}}\\
+$\Disc$ & discriminant of a binary cubic form & \mbox{\cref{sec:results}} & (\ref*{eq:disc_line}), \mbox{\hyperref[def:Disc]{p.~\pageref*{def:Disc}}}\\
+$Q$, $\alpha$, $\beta$ & definite monic real binary quadratic $T^2+\alpha YT+\beta Y^2$ ($\alpha^2<4\beta$) & \mbox{\cref{sec:results}} & (\ref*{eq:square}), \mbox{\hyperref[def:Qab]{p.~\pageref*{def:Qab}}}\\
+$L$, $c$ & real linear multiplier (possibly zero) and positive constant in (\ref*{eq:square}) & \mbox{\cref{sec:results}} & (\ref*{eq:square}), \mbox{\hyperref[def:Lc]{p.~\pageref*{def:Lc}}}\\
+$C$, $R$, $J$ & derivative cubic $G_x/4$, quartic remainder $G-xC$, parameter derivative $G_t$ & \mbox{\cref{sec:results}} & (\ref*{eq:CRJ}), \mbox{\hyperref[eq:CRJ]{p.~\pageref*{eq:CRJ}}}\\
+$M(t)$, $D(t)$ & $3\times 6$ remainder matrix modulo $C$, monic gcd of $3\times 3$ minors & \mbox{\cref{sec:results}} & Thm.~\ref*{thm:gcd}, \mbox{\hyperref[def:MD]{p.~\pageref*{def:MD}}}\\
+$\Res$, $\Res_x$, $\Disc_x$ & resultant; resultant and discriminant with respect to $x$ & \mbox{\cref{sec:results}} & Thm.~\ref*{thm:gcd}(1), \mbox{\hyperref[def:Discx]{p.~\pageref*{def:Discx}}}\\
+$\lambda$ & common real dilation rate in $(u^\circ,v^\circ)=\lambda(a^\circ,b^\circ)$ & \mbox{\cref{sec:results}} & Prop.~\ref*{prop:restrictions}(1), \mbox{\hyperref[def:lambda]{p.~\pageref*{def:lambda}}}\\
+$\alpha_1,\alpha_2,\beta_1,\beta_2$ & positive numbers giving the two opposite pairs of each symmetric input & \mbox{\cref{sec:results}} & Prop.~\ref*{prop:symmetric}, \mbox{\hyperref[def:albe]{p.~\pageref*{def:albe}}}\\
+$x_1(t),\dots,x_4(t)$ & ordered real fiber roots drawn in \cref{fig:quartic_geom} & \mbox{\cref{sec:results}} & Fig.~\ref*{fig:quartic_geom}, \mbox{\hyperref[def:xj]{p.~\pageref*{def:xj}}}\\
+$s$, $w$ & linearly independent real binary dilation forms ($s(1,0)=w(1,0)=1$) & \mbox{\cref{sec:results}} & Prop.~\ref*{prop:symmetric}, \mbox{\hyperref[def:sw]{p.~\pageref*{def:sw}}}\\
+$U$, $V$, $f$, $g$ & scaled squared magnitudes $-e_2(a^\circ)s^2,-e_2(b^\circ)w^2$ and shape ratios $e_4/e_2^2$ & \mbox{\cref{sec:results}} & (\ref*{eq:UVfg}), \mbox{\hyperref[eq:UVfg]{p.~\pageref*{eq:UVfg}}}\\
+$E$ & even-quartic discriminant factor $p^2-4r$ & \mbox{\cref{sec:results}} & Prop.~\ref*{prop:symmetric}(2), \mbox{\hyperref[def:E]{p.~\pageref*{def:E}}}\\
+$A_k$, $B_k$ & $k$-th coordinates of $A$ and $B$ & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:AkBk]{p.~\pageref*{def:AkBk}}}\\
+$p_1$, $p_2$ & two real-rooted polynomials in the cited multiplicity theorem & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:p12]{p.~\pageref*{def:p12}}}\\
+$\ell_0$ & retained line used to factor $H$ in the first case & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:ell0]{p.~\pageref*{def:ell0}}}\\
+$B_3$ & a nonzero real binary cubic form & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:B3]{p.~\pageref*{def:B3}}}\\
+$x_0$, $t_0$ & centered singular point coordinates ($t_0\in\CC\setminus\RR$) & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:x0t0]{p.~\pageref*{def:x0t0}}}\\
+$z$ & shifted fiber coordinate $x-\ell(1,t)$ & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:zshift]{p.~\pageref*{def:zshift}}}\\
+$H_{\mathrm{res}}$ & residual cubic $H/(x-\ell_0)$ & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:Hres]{p.~\pageref*{def:Hres}}}\\
+$\Disc_{(U,V)}$ & discriminant of a binary quadratic form in $(U,V)$ & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:symmetric} proof, \mbox{\hyperref[def:DiscUV]{p.~\pageref*{def:DiscUV}}}\\
+$N(Y,T)$, $S^1$ & count of real roots strictly below $\ell(Y,T)$ and real unit circle & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:types} proof, \mbox{\hyperref[def:Ndir]{p.~\pageref*{def:Ndir}}}\\
+$D_{\mathrm{sf}}$ & squarefree part $D/\gcd(D,D')$ used in the Sturm real-root count & \mbox{\cref{sec:proofs}} & Thm.~\ref*{thm:gcd} proof, \mbox{\hyperref[def:Dsf]{p.~\pageref*{def:Dsf}}}\\
+$P_0$, $P_1$ & real polynomials in the single-coordinate motion $P_0(X)+tP_1(X)$ & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:restrictions} proof, \mbox{\hyperref[def:P0P1]{p.~\pageref*{def:P0P1}}}\\
+$d_j$ & the four roots of $G(x,0)$ & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:restrictions} proof, \mbox{\hyperref[def:dj]{p.~\pageref*{def:dj}}}\\
+$Y_*$, $T_*$ & coordinates of a real zero of the residual cubic & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:restrictions} proof, \mbox{\hyperref[def:YTstar]{p.~\pageref*{def:YTstar}}}\\
+$H_1$, $H_2$ & factors in a supposed factorization of $H$ & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:symmetric} proof, \mbox{\hyperref[def:H12]{p.~\pageref*{def:H12}}}\\
+$\ell_\pm$ & the two retained lines $\pm\sqrt{7/8}\,Y$ of the stationary-input example & \mbox{\cref{sec:examples}} & Ex.~\ref*{ex:stationary}, \mbox{\hyperref[def:ellpm]{p.~\pageref*{def:ellpm}}}\\
+$K$, $M_1$, $M_2$ & binary linear and quadratic forms in a candidate quadratic factorization & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:symmetric} proof, \mbox{\hyperref[def:KM]{p.~\pageref*{def:KM}}}\\
+$z_1$, $z_2$ & roots of the even-quartic quadratic in $x^2$ ($z_1+z_2=-p$, $z_1z_2=r$) & \mbox{\cref{sec:examples}} & Prop.~\ref*{prop:symmetric} proof, \mbox{\hyperref[def:z12]{p.~\pageref*{def:z12}}}\\
+$\mathrm{i}$ & imaginary unit satisfying $\mathrm{i}^2=-1$ & \mbox{\cref{sec:examples}} & Ex.~\ref*{ex:stationary}, \mbox{\hyperref[def:imag]{p.~\pageref*{def:imag}}}\\
+$S$ & positive definite binary form $s^2+w^2=Y^2+(2Y+T)^2$ & \mbox{\cref{sec:examples}} & Ex.~\ref*{ex:both_shapes}, \mbox{\hyperref[def:Sform]{p.~\pageref*{def:Sform}}}\\
+\end{longtable}}
+
+\end{document}

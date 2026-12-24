@@ -1,0 +1,17 @@
+=== Exact rational checks: nonreal singularities of finite free quartics ===
+[SUITE 1] Centered permutation identity: 128 motions x 5 params x 24 perms (640 checks = 15360 products) EXACT MATCH
+[SUITE 2] Sturm self-test PASS; exact Res(C,R) = 4^(-4) Disc_x(G) identity verified (deg Disc=12, deg D=0, D(0)!=0)
+[SUITE 3] Restrictions verified: constant (D=1), common dilation (sqfree D=1+t, 1 real / 0 nonreal), 10/10 single-coordinate motions (0 nonreal roots via Sturm)
+[SUITE 4] Stationary + moving pair: D = Q^2, sqfree D = 45/8 + (4)*t + (1)*t^2 (disc=-13/2, Sturm real=0, fiber gcd = x^2 - 7/8) EXACT MATCH
+[SUITE 5] No-retained-line examples ALL EXACT MATCH:
+  5a (1/16,1/9) irred:   D = 7/4 + (2)*t + (1)*t^2, Sturm real=0, deg(E)=4 simple, fiber gcd = x
+  5b (1/16,11/108) c2:   sqfree D = 17/8 + (2)*t + (1)*t^2, Sturm real=0, fiber gcd = x^2 + 1/16
+  5c (1/12,1/12) both:   sqfree D = 2 + (2)*t + (1)*t^2, p=0 mod Q, Sturm real=0, fiber gcd = x^2
+  5d (4/25,4/25) smooth: Disc=16*r*E^2 (4 simple nonreal roots of E), D = 1 (0 singularities!)
+  5e both shapes change: r = (5/12)S^2, sqfree D = 5 + (4)*t + (1)*t^2, Sturm real=0, fiber gcd = x^2
+[SUITE 6] Boundary counterexamples ALL EXACT MATCH:
+  6a nonsimple base: x^2(x-1)(x-2) => D = 0
+  6b one simple input (Fujie): Disc(0) = 13544263/432 > 0, D(0) != 0
+  6c non-hyperbolic H=x^4-25Y^2x^2+60YQx-36Q^2: initial roots (-6,1,2,3), sqfree D = 1+t^2, c = -36 < 0
+  6d non-hyperbolic x^4-(1+(t+2)^2)^2: sqfree D = 5 + (4)*t + (1)*t^2, c = -1 < 0
+ALL_VERIFICATIONS_PASS (19.986s)
